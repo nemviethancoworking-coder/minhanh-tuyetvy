@@ -46,6 +46,12 @@ h2.title{font-family:'Playfair Display',serif;font-weight:400;letter-spacing:.18
 .open-btn{margin:18px auto 0;display:block;background:#fff;color:var(--dark);border:none;border-radius:999px;padding:12px 28px;font-family:'Playfair Display',serif;letter-spacing:.2em;font-size:13px;text-transform:uppercase;cursor:pointer}
 .open-btn{animation:wiggle 2.2s ease-in-out infinite;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 @keyframes wiggle{0%,55%,100%{transform:rotate(0) scale(1)}60%{transform:rotate(-6deg) scale(1.06)}65%{transform:rotate(6deg) scale(1.06)}70%{transform:rotate(-5deg) scale(1.06)}75%{transform:rotate(5deg) scale(1.06)}80%{transform:rotate(-3deg) scale(1.03)}85%{transform:rotate(0) scale(1)}}
+.cover-cd{text-align:center;margin:-8px 0 18px}
+.cover-cd .cap{font-size:12px;letter-spacing:.28em;text-transform:uppercase;opacity:.9;margin-bottom:8px}
+.cover-cd .boxes{display:flex;justify-content:center;gap:10px}
+.cover-cd .boxes div{width:62px;padding:8px 0;border-radius:10px;background:rgba(251,247,239,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cover-cd b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:24px;line-height:1.1}
+.cover-cd span{font-size:11px;letter-spacing:.08em;opacity:.9}
 .scroll-hint{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;opacity:.7}
 
 /* ===== Lời mời ===== */
@@ -159,6 +165,10 @@ footer{text-align:center;padding:30px 20px 110px;color:var(--muted);font-size:15
     <div class="inner">
       <div class="big">LOVE OF<br>LIFE<span class="line"></span></div>
       <div class="row"><span>WEDDING</span><span>INVITATION</span></div>
+      <div class="cover-cd">
+        <div class="cap">Còn lại đến 11:00 · 20.12.2026</div>
+        <div class="boxes"><div><b data-cd="d">0</b><span>ngày</span></div><div><b data-cd="h">0</b><span>giờ</span></div><div><b data-cd="m">0</b><span>phút</span></div><div><b data-cd="s">0</b><span>giây</span></div></div>
+      </div>
       <div class="guest-card">
         <div class="lbl">Trân trọng kính mời</div>
         <div class="name" id="guestName">Quý khách</div>
@@ -232,10 +242,10 @@ footer{text-align:center;padding:30px 20px 110px;color:var(--muted);font-size:15
     <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Asiana%20Plaza%20284%20V%C6%B0%E1%BB%9Dn%20L%C3%A0i%20T%C3%A2n%20Ph%C3%BA&z=16&output=embed" title="Bản đồ Asiana Plaza"></iframe>
     <div class="center" style="margin-top:16px"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Asiana%20Plaza%20284%20V%C6%B0%E1%BB%9Dn%20L%C3%A0i%20T%C3%A2n%20Ph%C3%BA">Chỉ đường</a></div>
     <div class="countdown reveal">
-      <div><b id="cdD">0</b><span>ngày</span></div>
-      <div><b id="cdH">0</b><span>giờ</span></div>
-      <div><b id="cdM">0</b><span>phút</span></div>
-      <div><b id="cdS">0</b><span>giây</span></div>
+      <div><b data-cd="d">0</b><span>ngày</span></div>
+      <div><b data-cd="h">0</b><span>giờ</span></div>
+      <div><b data-cd="m">0</b><span>phút</span></div>
+      <div><b data-cd="s">0</b><span>giây</span></div>
     </div>
   </section>
 
@@ -386,8 +396,8 @@ var WISHES = [];
   var target = Date.UTC(2026, 11, 20, 4, 0, 0);
   function tick(){
     var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-    $('cdD').textContent = Math.floor(s / 86400); $('cdH').textContent = Math.floor(s % 86400 / 3600);
-    $('cdM').textContent = Math.floor(s % 3600 / 60); $('cdS').textContent = s % 60;
+    var v = {d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60};
+    document.querySelectorAll('[data-cd]').forEach(function(el){ el.textContent = v[el.getAttribute('data-cd')]; });
   }
   tick(); setInterval(tick, 1000);
 
